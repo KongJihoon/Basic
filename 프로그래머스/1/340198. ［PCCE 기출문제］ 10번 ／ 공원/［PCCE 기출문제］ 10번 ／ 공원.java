@@ -1,44 +1,42 @@
 class Solution {
     public int solution(int[] mats, String[][] park) {
-        int answer = -1;
-        
-        int row = park.length;
-        int col = park[0].length;
-        
-        
-        int[][] dp = new int[row][col];
-        
-        int maxSquare = 0;
 
-        for (int i = 0; i < row; i++) {
+        int[][] dp = new int[park.length][park[0].length];
 
-            for (int j = 0; j < col; j++) {
-                
+        int maxSize = 0;
+
+        for (int i = 0; i < park.length; i++) {
+
+            for (int j = 0; j < park[i].length; j++) {
+
                 if (!park[i][j].equals("-1")) {
-                    dp[i][j] = 0;
                     continue;
                 }
-                
+
                 if (i == 0 || j == 0) {
                     dp[i][j] = 1;
                 } else {
-                    dp[i][j] = Math.min(dp[i - 1][j], Math.min(dp[i - 1][j - 1], dp[i][j -1 ])) + 1;
+
+                    dp[i][j] = Math.min(dp[i - 1][j], Math.min(dp[i][j - 1], dp[i - 1][j - 1])) + 1;
+
                 }
 
-                maxSquare = Math.max(maxSquare, dp[i][j]);
-                
-            }
-            
-            
-        }
-        
-        for (int mat : mats) {
-            if (mat <= maxSquare) {
-                answer = Math.max(answer, mat);
+                maxSize = Math.max(maxSize, dp[i][j]);
             }
         }
         
-        
+        int answer = -1;
+
+        for (int i = 0; i < mats.length; i++) {
+
+            if (maxSize < mats[i]) {
+                continue;
+            }
+
+            answer = Math.max(answer, mats[i]);
+        }
+
+
         return answer;
     }
 }
