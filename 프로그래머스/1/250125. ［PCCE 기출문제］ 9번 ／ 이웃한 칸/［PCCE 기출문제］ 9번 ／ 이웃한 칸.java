@@ -1,29 +1,39 @@
 class Solution {
-    public int solution(String[][] board, int h, int w) {
+
+    private static int[] dh = {0, 1, -1, 0};
+    private static int[] dw = {1, 0, 0 ,-1};
+
+    public static int solution(String[][] board, int h, int w) {
         int answer = 0;
 
-        int[] dh = {0, 1, -1, 0};
-        int[] dw = {1, 0, 0, -1};
+        int n = board.length - 1;
 
-        int len = board.length;
+        String cur = board[h][w];
 
         for (int i = 0; i < dh.length; i++) {
 
-            int hIndex = h + dh[i];
-            int wIndex = w + dw[i];
+            int dx = h + dh[i];
+            int dy = w + dw[i];
 
-            if ((hIndex >= 0 && hIndex < len) && (wIndex >= 0 && wIndex < len)) {
+            if (dx < 0 || dx > n || dy < 0 || dy > n) {
+                continue;
+            }
 
-                if (board[hIndex][wIndex].equals(board[h][w])) {
-                    answer++;
-                }
+            if (board[dx][dy].equals(cur)) {
+                answer++;
             }
 
         }
 
-
-
-
         return answer;
+    }
+
+    public static void main(String[] args) {
+        String[][] board = {{"blue", "red", "orange", "red"}, {"red", "red", "blue", "orange"}, {"blue", "orange", "red", "red"}, {"orange", "orange", "red", "blue"}};
+
+        int h = 1;
+        int w = 1;
+
+        System.out.println(solution(board, h, w));
     }
 }
