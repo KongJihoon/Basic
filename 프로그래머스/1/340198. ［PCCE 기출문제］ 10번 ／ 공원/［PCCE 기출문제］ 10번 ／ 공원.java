@@ -1,5 +1,6 @@
 class Solution {
     public int solution(int[] mats, String[][] park) {
+        int answer = -1;
 
         int[][] dp = new int[park.length][park[0].length];
 
@@ -22,18 +23,18 @@ class Solution {
                 }
 
                 maxSize = Math.max(maxSize, dp[i][j]);
+
             }
+
         }
-        
-        int answer = -1;
 
-        for (int i = 0; i < mats.length; i++) {
+        for (int mat : mats) {
 
-            if (maxSize < mats[i]) {
+            if (mat > maxSize) {
                 continue;
             }
 
-            answer = Math.max(answer, mats[i]);
+            answer = Math.max(answer, mat);
         }
 
 
