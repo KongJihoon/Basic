@@ -1,33 +1,25 @@
-import java.util.*;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Map;
 
 class Solution {
     public int[][] solution(int[][] data, String ext, int val_ext, String sort_by) {
-        int[][] answer = {};
 
-        Map<String, Integer> map = new HashMap<>();
 
-        map.put("code", 0);
-        map.put("date", 1);
-        map.put("maximum", 2);
-        map.put("remain", 3);
-
-        List<int[]> list = new ArrayList<>();
+        Map<String, Integer> map = Map.of(
+                "code", 0,
+                "date", 1,
+                "maximum", 2,
+                "remain", 3
+        );
 
         int extIndex = map.get(ext);
+        int sortByIndex = map.get(sort_by);
 
-        for (int[] row : data) {
-
-            if (row[extIndex] < val_ext) {
-                list.add(row);
-            }
-
-        }
-
-        int sortIndex = map.get(sort_by);
-
-        list.sort(Comparator.comparingInt(row -> row[sortIndex]));
-
-
-        return list.toArray(new int[0][]);
+        return Arrays.stream(data)
+                .filter(item -> item[extIndex] < val_ext)
+                .sorted(Comparator.comparingInt(item -> item[sortByIndex]))
+                .toArray(int[][]::new);
     }
 }
