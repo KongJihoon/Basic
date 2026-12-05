@@ -7,61 +7,55 @@ class Solution {
 
         int len = friends.length;
 
-        Map<String, Integer> map = new HashMap<>();
-
-        for (int i = 0; i < len; i++) {
-
-            map.put(friends[i], i);
-
-        }
-
         int[][] giftCount = new int[len][len];
+
         int[] giftScore = new int[len];
 
-        int[] nextGifted = new int[len];
+        int[] nextGiftSCount = new int[len];
 
-        for (int i = 0; i < gifts.length; i++) {
+        Map<String, Integer> map = new HashMap<>();
 
-            String[] split = gifts[i].split(" ");
+        for (int i = 0; i < friends.length; i++) {
 
-            int giver = map.get(split[0]);
-            int receiver = map.get(split[1]);
+            map.put(friends[i], i);
+        }
+
+        for (String gift : gifts) {
+
+            String[] parts = gift.split(" ");
+
+            int giver = map.get(parts[0]);
+            int receiver = map.get(parts[1]);
 
             giftCount[giver][receiver]++;
 
             giftScore[giver]++;
             giftScore[receiver]--;
-
         }
 
         for (int i = 0; i < giftCount.length; i++) {
-
             for (int j = i + 1; j < giftCount[i].length; j++) {
 
 
                 if (giftCount[i][j] > giftCount[j][i]) {
-                    nextGifted[i]++;
+                    nextGiftSCount[i]++;
                 } else if (giftCount[i][j] < giftCount[j][i]) {
-
-                    nextGifted[j]++;
+                    nextGiftSCount[j]++;
                 } else {
-
                     if (giftScore[i] > giftScore[j]) {
-                        nextGifted[i]++;
-                    } else if (giftScore[i] < giftScore[j]) {
-                        nextGifted[j]++;
+                        nextGiftSCount[i]++;
+                    } else if (giftScore[i] < giftScore[j]){
+                        nextGiftSCount[j]++;
                     }
-
                 }
 
+
             }
-
         }
 
-        for (int count : nextGifted) {
-            answer = Math.max(answer, count);
+        for (int score : nextGiftSCount) {
+            answer = Math.max(answer, score);
         }
-
 
 
         return answer;
