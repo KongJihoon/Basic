@@ -1,16 +1,15 @@
 class Solution {
     public int solution(int n, int w, int num) {
-        int answer = 0;
 
-        int height = 0;
+        int h = 0;
 
         if (n % w != 0) {
-            height = n / w + 1;
+            h = n / w + 1;
         } else {
-            height = n / w;
+            h = n / w;
         }
 
-        int[][] boxes = new int[height][w];
+        int[][] boxes = new int[h][w];
 
         int targetRow = 0;
         int targetCol = 0;
@@ -20,43 +19,27 @@ class Solution {
             int row = (i - 1) / w;
             int col = (i - 1) % w;
 
-            if (row % 2 != 0) {
-                col = w - 1 - col;
+            if (row % 2 == 0) {
+                boxes[row][col] = i;
+            } else {
+                boxes[row][w - 1 - col] = i;
             }
 
-            boxes[row][col] = i;
-
-        }
-
-        for (int i = 0; i < boxes.length; i++) {
-
-            boolean isFind = false;
-
-            for (int j = 0; j < boxes[i].length; j++) {
-
-                if (boxes[i][j] == num) {
-                    targetRow = i;
-                    targetCol = j;
-                    isFind = true;
-                }
-
-            }
-
-            if (isFind) {
-                break;
+            if (i == num) {
+                targetRow = row;
+                targetCol = (row % 2 == 0) ? col : w - 1 - col;
             }
         }
 
-        for (int i = targetRow; i < height; i++) {
+        int result = 0;
 
+        for (int i = targetRow; i < h; i++) {
             if (boxes[i][targetCol] != 0) {
-                answer++;
+                result++;
             }
-            
         }
-
-
-
-        return answer;
+        
+        
+        return result;
     }
 }
