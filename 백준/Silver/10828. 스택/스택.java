@@ -1,112 +1,82 @@
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.util.ArrayList;
-import java.util.StringTokenizer;
+import java.io.*;
+import java.util.*;
 
 public class Main {
-
-
-
     public static void main(String[] args) throws IOException {
-
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-
         int n = Integer.parseInt(br.readLine());
-
-        StringBuilder sb = new StringBuilder();
-
-        ArrayList list = new ArrayList();
-
-        Stack stack = new Stack(list);
-
         StringTokenizer st;
+
+        MyStack myStack = new MyStack();
 
         while (n-- > 0) {
 
             st = new StringTokenizer(br.readLine());
 
-            String cmd = st.nextToken();
+            String command = st.nextToken();
 
-            if (cmd.equals("push")) {
+            if (command.equals("push")) {
+                int num = Integer.parseInt(st.nextToken());
+                myStack.push(num);
+            } else if (command.equals("pop")) {
+                System.out.println(myStack.pop());
+            } else if (command.equals("size")) {
 
-                stack.push(Integer.parseInt(st.nextToken()));
+                System.out.println(myStack.getSize());
+            } else if (command.equals("empty")) {
+                System.out.println(myStack.isEmpty());
+            } else if (command.equals("top")) {
 
-            } else if (cmd.equals("pop")) {
-                sb.append(stack.pop()).append("\n");
-            } else if (cmd.equals("size")) {
-                sb.append(stack.size()).append("\n");
-            } else if (cmd.equals("empty")) {
-                sb.append(stack.empty()).append("\n");
-            } else if(cmd.equals("top")) {
-                sb.append(stack.top()).append("\n");
+                System.out.println(myStack.getTop());
+            }
+        }
+
+    }
+
+
+    public static class MyStack {
+
+        private final List<Integer> list;
+
+        public MyStack() {
+            list = new ArrayList<>();
+        }
+
+
+        public void push(int n) {
+
+            list.add(n);
+        }
+
+        public int getTop() {
+            if (list.isEmpty()) {
+                return -1;
             }
 
+            return list.get(list.size() - 1);
         }
 
-        System.out.println(sb.toString());
+        public int pop() {
+            if (list.isEmpty()) {
+                return -1;
+            }
 
-
-    }
-
-}
-
-class Stack {
-
-    ArrayList list;
-
-    public Stack(ArrayList list) {
-        this.list = list;
-    }
-
-    public void push(int num) {
-
-        list.add(num);
-
-    }
-
-    public int pop() {
-
-        if (list.isEmpty()) {
-            return -1;
+            return list.remove(list.size() - 1);
         }
 
-        int data = (int)list.get(list.size() - 1);
+        public int getSize() {
 
-        list.remove(list.size() - 1);
+            return list.size();
+        }
 
+        public int isEmpty() {
+            if (list.isEmpty()) {
+                return 1;
+            }
 
-        return data;
-    }
-
-    public int size() {
-
-        return list.size();
-    }
-
-    public int empty() {
-
-        if (list.isEmpty()) {
-            return 1;
-        } else {
             return 0;
         }
 
+
     }
-
-    public int top() {
-        if (list.isEmpty()) {
-            return -1;
-        }
-
-        int data = (int)list.get(list.size() - 1);
-
-
-
-        return data;
-    }
-
 }
-
-
-
