@@ -6,73 +6,69 @@ import java.util.Map;
 class Solution {
     public int[] solution(String[] genres, int[] plays) {
 
-        Map<String, Integer> genrePlays = new HashMap<>();
+        Map<String, Integer> totalPlay = new HashMap<>();
 
-        Map<String, List<Music>> genreByMusic = new HashMap<>();
-
+        Map<String, List<Songs>> songsByGenre = new HashMap<>();
 
         for (int i = 0; i < genres.length; i++) {
+
             String genre = genres[i];
             int play = plays[i];
 
-            genrePlays.put(genre, genrePlays.getOrDefault(genre, 0) + play);
+            totalPlay.put(genre, totalPlay.getOrDefault(genre, 0) + play);
 
-            if (!genreByMusic.containsKey(genre)) {
-                genreByMusic.put(genre, new ArrayList<>());
+            if (!songsByGenre.containsKey(genre)) {
+                songsByGenre.put(genre, new ArrayList<>());
             }
 
-            genreByMusic.get(genre).add(new Music(i, play));
+            songsByGenre.get(genre).add(new Songs(play, i));
 
         }
 
-        List<String> sortByGenre = new ArrayList<>(genrePlays.keySet());
+        List<String> sortByTotal = new ArrayList<>(totalPlay.keySet());
 
-        sortByGenre.sort(
-                (g1, g2) -> genrePlays.get(g2) - genrePlays.get(g1)
-        );
+        sortByTotal.sort((a, b) -> totalPlay.get(b) - totalPlay.get(a));
 
-        List<Integer> answer = new ArrayList<>();
+        List<Integer> result = new ArrayList<>();
 
+        for (String genre : sortByTotal) {
 
-        for (String genre : sortByGenre) {
+            List<Songs> songs = songsByGenre.get(genre);
 
-            List<Music> musics = genreByMusic.get(genre);
+            songs.sort((p1, p2) -> {
 
-            musics.sort(
-                    (m1, m2) -> {
-                        if (m1.play == m2.play) {
-                            return m1.index - m2.index;
-                        }
+                if (p1.play == p2.play) {
+                    return p1.idx - p2.idx;
+                }
 
-                        return m2.play - m1.play;
-                    }
-            );
+                return p2.play - p1.play;
+            });
 
-            answer.add(musics.get(0).index);
+            result.add(songs.get(0).idx);
 
-            if (musics.size() > 1) {
-                answer.add(musics.get(1).index);
+            if (songs.size() >= 2) {
+                result.add(songs.get(1).idx);
             }
-
 
         }
 
-
-        return answer.stream()
+        return result.stream()
                 .mapToInt(Integer::intValue)
                 .toArray();
+
     }
 
-    class Music {
 
-        int index;
 
-        int play;
 
-        public Music(int index, int play) {
-            this.index = index;
+    class Songs {
+
+        private int play;
+        private int idx;
+
+        public Songs(int play, int idx) {
             this.play = play;
+            this.idx = idx;
         }
-
     }
 }
