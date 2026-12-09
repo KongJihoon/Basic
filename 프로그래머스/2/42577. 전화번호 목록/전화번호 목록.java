@@ -1,25 +1,19 @@
 import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.Comparator;
 
 class Solution {
     public boolean solution(String[] phone_book) {
 
-        Set<String> set = new HashSet<>(Arrays.asList(phone_book));
-        
-        
-        for (String phone : phone_book) {
+        Arrays.sort(phone_book);
 
-            for (int i = 1; i < phone.length(); i++) {
-                
-                if (set.contains(phone.substring(0, i))) {
-                    return false;
-                }
-                
+        for (int i = 0; i < phone_book.length - 1; i++) {
+
+            if (phone_book[i + 1].startsWith(phone_book[i])) {
+                return false;
             }
-            
+
         }
-        
+
         return true;
     }
 }
