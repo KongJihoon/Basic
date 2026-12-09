@@ -1,22 +1,28 @@
-import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 
 class Solution {
     public boolean solution(String[] phone_book) {
 
-        Arrays.sort(phone_book);
+        Set<String> set = new HashSet<>();
+        
+        for (String phone : phone_book) {
+            set.add(phone);
+        }
+        
+        
+        for (String phone : phone_book) {
 
-        for (int i = 0; i < phone_book.length - 1; i++) {
-
-            String phone = phone_book[i];
-
-            if (phone_book[i + 1].startsWith(phone)) {
-                return false;
+            for (int i = 1; i < phone.length(); i++) {
+                
+                if (set.contains(phone.substring(0, i))) {
+                    return false;
+                }
+                
             }
             
-
         }
-
-
+        
         return true;
     }
 }
