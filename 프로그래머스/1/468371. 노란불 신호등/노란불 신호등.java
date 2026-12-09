@@ -10,31 +10,33 @@ class Solution {
         }
 
         for (int i = 1; i <= limit; i++) {
-
+            
             boolean allYellow = true;
-
+            
             for (int[] signal : signals) {
 
                 int green = signal[0];
                 int yellow = signal[1];
-
-                int period = green + yellow + signal[2];
-
+                int red = signal[2];
+                
+                int period = green + yellow + red;
+                
                 int cur = (i - 1) % period;
-
-
+                
                 if (cur < green || cur >= green + yellow) {
                     allYellow = false;
                     break;
                 }
-
+                
             }
-
+            
             if (allYellow) {
                 return i;
             }
-
+            
+            
         }
+
 
 
         return -1;
@@ -51,8 +53,6 @@ class Solution {
 
     private int lcm(int a, int b) {
 
-        return (a * b) / gcd(a, b);
+        return a * b / gcd(a, b);
     }
-
-
 }
