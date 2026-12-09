@@ -1,18 +1,26 @@
 import java.util.HashSet;
-import java.util.Set;
 
 class Solution {
     public int solution(int[] nums) {
+        
+        int limit = nums.length / 2;
 
-        Set<Integer> set = new HashSet<>();
+        HashSet<Integer> set = new HashSet<>();
         
         for (int num : nums) {
             
+            if (set.contains(num)) {
+                continue;
+            }
+            
             set.add(num);
+            
+            if (set.size() == limit) {
+                break;
+            }
+            
         }
         
-        int max = nums.length / 2;
-        
-        return Math.min(max, set.size());
+        return set.size();
     }
 }
