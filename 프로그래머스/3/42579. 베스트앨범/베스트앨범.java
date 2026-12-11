@@ -8,67 +8,63 @@ class Solution {
 
         Map<String, Integer> totalPlay = new HashMap<>();
 
-        Map<String, List<Songs>> songsByGenre = new HashMap<>();
-
+        Map<String, List<Song>> songByGenre = new HashMap<>();
+        
         for (int i = 0; i < genres.length; i++) {
 
             String genre = genres[i];
             int play = plays[i];
 
             totalPlay.put(genre, totalPlay.getOrDefault(genre, 0) + play);
-
-            if (!songsByGenre.containsKey(genre)) {
-                songsByGenre.put(genre, new ArrayList<>());
+            
+            if (!songByGenre.containsKey(genre)) {
+                songByGenre.put(genre, new ArrayList<>());
             }
-
-            songsByGenre.get(genre).add(new Songs(play, i));
+            
+            songByGenre.get(genre).add(new Song(play, i));
 
         }
-
-        List<String> sortByTotal = new ArrayList<>(totalPlay.keySet());
-
-        sortByTotal.sort((a, b) -> totalPlay.get(b) - totalPlay.get(a));
-
-        List<Integer> result = new ArrayList<>();
-
-        for (String genre : sortByTotal) {
-
-            List<Songs> songs = songsByGenre.get(genre);
-
-            songs.sort((p1, p2) -> {
-
-                if (p1.play == p2.play) {
-                    return p1.idx - p2.idx;
+        
+        List<String> sortedGenre = new ArrayList<>(songByGenre.keySet());
+        
+        sortedGenre.sort((g1, g2) -> totalPlay.get(g2) - totalPlay.get(g1));
+        
+        List<Integer> answer = new ArrayList<>();
+        
+        for (String genre : sortedGenre) {
+            
+            List<Song> list = songByGenre.get(genre);
+            
+            list.sort((s1, s2) -> {
+                if (s1.play == s2.play) {
+                    return s1.idx - s2.idx;
                 }
-
-                return p2.play - p1.play;
+                return s2.play - s1.play;
             });
-
-            result.add(songs.get(0).idx);
-
-            if (songs.size() >= 2) {
-                result.add(songs.get(1).idx);
+            
+            answer.add(list.get(0).idx);
+            
+            if (list.size() >= 2) {
+                answer.add(list.get(1).idx);
             }
-
+            
         }
 
-        return result.stream()
+
+        return answer.stream()
                 .mapToInt(Integer::intValue)
                 .toArray();
 
     }
 
+    private class Song {
+        int play;
+        int idx;
 
-
-
-    class Songs {
-
-        private int play;
-        private int idx;
-
-        public Songs(int play, int idx) {
+        public Song(int play, int idx) {
             this.play = play;
             this.idx = idx;
         }
     }
+
 }
