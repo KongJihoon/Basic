@@ -1,45 +1,53 @@
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
+import java.io.*;
 import java.util.*;
 
 public class Main {
-
     public static void main(String[] args) throws IOException {
-
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-
 
         int n = Integer.parseInt(br.readLine());
 
+        List<Coordinate> list = new ArrayList<>();
 
-        int[][] arr = new int[n][2];
+        while (n-- > 0) {
 
-        for (int i = 0; i < n; i++) {
             StringTokenizer st = new StringTokenizer(br.readLine());
 
-            arr[i][0] = Integer.parseInt(st.nextToken());
-            arr[i][1] = Integer.parseInt(st.nextToken());
+            int x = Integer.parseInt(st.nextToken());
+            int y = Integer.parseInt(st.nextToken());
+
+            list.add(new Coordinate(x, y));
+
         }
 
-        Arrays.sort(arr, (a, b) -> {
-            if (a[0] == b[0]) {
-                return a[1] - b[1];
-            } else {
-                return a[0] - b[0];
+        list.sort((c1, c2) -> {
+            if (c1.x == c2.x) {
+                return c1.y - c2.y;
             }
+
+            return c1.x - c2.x;
         });
 
         StringBuilder sb = new StringBuilder();
 
-        for (int i = 0; i < n; i++) {
-            sb.append(arr[i][0]).append(" ").append(arr[i][1]).append("\n");
+        for (Coordinate coordinate : list) {
+
+            sb.append(coordinate.x).append(" ").append(coordinate.y).append("\n");
+
+
         }
 
         System.out.println(sb);
 
-
-
     }
 
+    public static class Coordinate {
+        private int x;
+        private int y;
+
+        public Coordinate(int x, int y) {
+            this.x = x;
+            this.y = y;
+        }
+    }
 }
