@@ -6,19 +6,16 @@ class Solution {
         Arrays.sort(citations);
 
         for (int i = 0; i < citations.length; i++) {
-
+            
             int cur = citations[i];
             int h = citations.length - i;
             
             if (cur >= h) {
                 return h;
             }
-
+            
         }
-
         
         return 0;
     }
-
-
 }
