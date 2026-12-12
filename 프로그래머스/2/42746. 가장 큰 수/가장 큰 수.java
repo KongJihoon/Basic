@@ -2,27 +2,24 @@ import java.util.Arrays;
 
 class Solution {
     public String solution(int[] numbers) {
+        String answer = "";
 
-        String[] stringNumber = Arrays.stream(numbers)
+        String[] stringNumbers = Arrays.stream(numbers)
                 .mapToObj(String::valueOf)
                 .toArray(String[]::new);
 
+        Arrays.sort(stringNumbers, (a, b) -> (b + a).compareTo(a + b));
 
-        Arrays.sort(stringNumber, (a, b) -> (b + a).compareTo(a + b));
 
+        StringBuilder sb = new StringBuilder();
         
-        if (stringNumber[0].equals("0")) {
+        if (stringNumbers[0].equals("0")) {
             return "0";
         }
 
-        StringBuilder sb = new StringBuilder();
-
-        for (String number : stringNumber) {
-            sb.append(number);
+        for (String s : stringNumbers) {
+            sb.append(s);
         }
-
-
-
 
         return sb.toString();
     }
