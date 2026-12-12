@@ -1,53 +1,45 @@
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
+import java.io.*;
 import java.util.*;
-import java.util.stream.Collectors;
 
 public class Main {
-
     public static void main(String[] args) throws IOException {
-
-
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 
         StringTokenizer st = new StringTokenizer(br.readLine());
         int n = Integer.parseInt(st.nextToken());
-
         int m = Integer.parseInt(st.nextToken());
+
+        int cnt = n + m;
+
         Map<String, Integer> map = new HashMap<>();
+        while (cnt-- > 0) {
 
+            String name = br.readLine();
 
-        for (int i = 0; i < n; i++) {
-
-            String key = br.readLine();
-
-            map.put(key, map.getOrDefault(key, 0) + 1);
-
+            map.put(name, map.getOrDefault(name, 0) + 1);
 
         }
+
+        List<String> list = new ArrayList<>();
+
+        for (Map.Entry<String, Integer> entry : map.entrySet()) {
+
+            if (entry.getValue() > 1) {
+                list.add(entry.getKey());
+            }
+        }
+
+        list.sort(Comparator.naturalOrder());
 
         StringBuilder sb = new StringBuilder();
+        sb.append(list.size()).append("\n");
 
-        List<String> value = new ArrayList<>();
-
-        for (int i = 0; i < m; i++) {
-            String key = br.readLine();
-
-            if (map.containsKey(key)) {
-                value.add(key);
-            }
-
-        }
-
-        Collections.sort(value);
-
-        sb.append(value.size()).append("\n");
-        for (int i = 0; i < value.size(); i++) {
-            sb.append(value.get(i)).append("\n");
+        for (String name : list) {
+            sb.append(name).append("\n");
         }
 
         System.out.println(sb);
     }
+
 
 }
