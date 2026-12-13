@@ -1,45 +1,53 @@
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Stack;
+import java.util.*;
 
 class Solution {
-    public int[] solution(int[] progresses, int[] speeds) {
-
-        Stack<Integer> stack = new Stack<>();
+    public static int[] solution(int[] progresses, int[] speeds) {
 
         List<Integer> list = new ArrayList<>();
 
-        for (int i = progresses.length - 1; i >= 0; i--) {
+        Queue<Integer> queue = new ArrayDeque<>();
 
-            int remainDays = (int) Math.ceil((100.0 - progresses[i]) / speeds[i]);
+        for (int i = 0; i < progresses.length; i++) {
 
+            int remainProgress = 100 - progresses[i];
+            int speed = speeds[i];
 
-            stack.push(remainDays);
+            int period = 0;
+
+            if (remainProgress % speed != 0) {
+                period = remainProgress / speed + 1;
+            } else {
+                period = remainProgress / speed;
+            }
+
+            if (!queue.isEmpty() && queue.peek() < period) {
+
+                list.add(queue.size());
+                while (!queue.isEmpty()) {
+                    queue.poll();
+                }
+            }
+
+            queue.add(period);
+
 
 
         }
 
-
-        while (!stack.isEmpty()) {
-
-            int day = stack.pop();
-
-            int cnt = 1;
-
-            while (!stack.isEmpty() && stack.peek() <= day) {
-
-                cnt++;
-                stack.pop();
-            }
-
-            
-            list.add(cnt);
-
+        if (!queue.isEmpty()) {
+            list.add(queue.size());
         }
 
 
         return list.stream()
                 .mapToInt(Integer::intValue)
                 .toArray();
+    }
+
+    public static void main(String[] args) {
+        int[] progresses = {95, 90, 99, 99, 80, 99};
+        int[] speeds =  {1,1,1,1,1,1};
+
+        System.out.println(Arrays.toString(solution(progresses, speeds)));
     }
 }
