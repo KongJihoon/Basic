@@ -1,43 +1,30 @@
 import java.util.*;
+import java.util.concurrent.ConcurrentLinkedQueue;
 
 public class Solution {
-    public static int[] solution(int []arr) {
+    public int[] solution(int []arr) {
         int[] answer = {};
 
         Stack<Integer> stack = new Stack<>();
 
-        List<Integer> list = new ArrayList<>();
-
-        for (int i = 0; i < arr.length; i++) {
-
-            if (i == 0) {
-                stack.add(arr[i]);
+        for (int i = arr.length - 1; i >= 0; i--) {
+            
+            if (!stack.isEmpty() && arr[i] == stack.peek()) {
                 continue;
             }
+            
+            stack.push(arr[i]);
+            
+        }
+        
+        answer = new int[stack.size()];
 
-            if (stack.peek() == arr[i]) {
-                continue;
-            }
-
-            list.add(stack.pop());
-
-            stack.add(arr[i]);
-
+        for (int i = 0; i < answer.length; i++) {
+            
+            answer[i] = stack.pop();
+            
         }
 
-        if (!stack.isEmpty()) {
-            list.add(stack.pop());
-        }
-
-        return list.stream()
-                .mapToInt(Integer::intValue)
-                .toArray();
-    }
-
-    public static void main(String[] args) {
-
-        int[] arr = {1,1,3,3,0,1,1};
-
-        System.out.println(Arrays.toString(solution(arr)));
+        return answer;
     }
 }
