@@ -1,12 +1,12 @@
-import java.util.*;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Queue;
 
 class Solution {
     public int solution(int[] priorities, int location) {
 
-
-        int count = 0;
-
-        Queue<Priority> queue = new LinkedList<>();
+        Queue<Priority> queue = new ArrayDeque<>();
 
         for (int i = 0; i < priorities.length; i++) {
 
@@ -14,22 +14,23 @@ class Solution {
 
         }
 
-        List<Integer> list = new ArrayList<>();
+        List<Integer> sortedPriority = new ArrayList<>();
 
-        for (int priority : priorities) {
-            list.add(priority);
+        for (int priority: priorities) {
+            sortedPriority.add(priority);
         }
 
-        list.sort((a, b) -> b - a);
+        sortedPriority.sort((n1, n2) -> n2 - n1);
 
+        int count = 0;
         int idx = 0;
-
         while (!queue.isEmpty()) {
 
             Priority priority = queue.poll();
 
-            if (priority.value == list.get(idx)) {
+            if (priority.priority == sortedPriority.get(idx)) {
                 count++;
+
                 if (priority.index == location) {
                     return count;
                 }
@@ -43,18 +44,18 @@ class Solution {
         }
 
 
-
-
         return count;
     }
-    
-    class Priority {
-        int index;
-        int value;
-        
-        public Priority(int index, int value) {
+
+
+    public class Priority {
+        private final int index;
+        private final int priority;
+
+
+        public Priority(int index, int priority) {
             this.index = index;
-            this.value = value;
+            this.priority = priority;
         }
     }
 }
