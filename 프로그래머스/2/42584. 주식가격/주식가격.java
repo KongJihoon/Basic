@@ -1,32 +1,24 @@
-import java.util.Stack;
-
 class Solution {
     public int[] solution(int[] prices) {
         int[] answer = new int[prices.length];
 
-        Stack<Integer> stack = new Stack<>();
-
 
         for (int i = 0; i < prices.length; i++) {
 
-            while (!stack.isEmpty() && prices[stack.peek()] > prices[i]) {
+            int count = 0;
 
-                int index = stack.pop();
+            for (int j = i + 1; j < prices.length; j++) {
 
-                answer[index] = i - index;
+                if (prices[i] > prices[j]) {
+                    count++;
+                    break;
+                }
+
+                count++;
 
             }
 
-
-            stack.push(i);
-        }
-
-        while (!stack.isEmpty()) {
-            
-            int index = stack.pop();
-            
-            answer[index] = prices.length - 1 - index;
-            
+            answer[i] = count;
         }
 
         return answer;
