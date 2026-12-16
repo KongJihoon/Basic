@@ -4,40 +4,39 @@ import java.util.PriorityQueue;
 class Solution {
     public int[] solution(String[] operations) {
 
-        PriorityQueue<Integer> minQ = new PriorityQueue<>();
-        PriorityQueue<Integer> maxQ = new PriorityQueue<>(Comparator.reverseOrder());
-
+        PriorityQueue<Integer> max = new PriorityQueue<>(Comparator.reverseOrder());
+        PriorityQueue<Integer> min = new PriorityQueue<>();
 
         for (String operation : operations) {
 
-            String[] split = operation.split(" ");
+            String[] part = operation.split(" ");
 
-            String command = split[0];
-            int value = Integer.parseInt(split[1]);
+            String command = part[0];
+            int value = Integer.parseInt(part[1]);
 
             if (command.equals("I")) {
-                maxQ.offer(value);
-                minQ.offer(value);
+                max.offer(value);
+                min.offer(value);
             } else {
 
-                if (value == 1) {
-                    
-                    minQ.remove(maxQ.poll());
-                    
-                } else {
-                    
-                    maxQ.remove(minQ.poll());
-                    
+                if (max.isEmpty()) {
+                    continue;
                 }
+
+                if (value < 0) {
+                    max.remove(min.poll());
+                } else {
+                    min.remove(max.poll());
+                }
+
             }
-
-        }
-        
-        if (minQ.isEmpty()) {
-            return new int[]{0, 0};
         }
 
+        if (max.isEmpty() || min.isEmpty()) {
+            return new int[]{0,0};
+        }
 
-        return new int[]{maxQ.peek(), minQ.peek()};
+
+        return new int[]{max.peek(), min.peek()};
     }
 }
