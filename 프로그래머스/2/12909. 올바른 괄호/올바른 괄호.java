@@ -9,18 +9,18 @@ class Solution {
             
             char c = s.charAt(i);
             
-            if (stack.isEmpty() && c == ')') {
-                return false;
-            }
-            
-            if (c == '(') {
-                stack.push(c);
-            } else {
+            if (!stack.isEmpty() && c == ')') {
                 stack.pop();
+            } else {
+                stack.push(c);
             }
             
         }
-
-        return stack.isEmpty();
+        
+        if (!stack.isEmpty()) {
+            return false;
+        }
+        
+        return true;
     }
 }
