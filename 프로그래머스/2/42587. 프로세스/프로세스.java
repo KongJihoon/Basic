@@ -1,54 +1,56 @@
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Queue;
+import java.util.*;
 
 class Solution {
     public int solution(int[] priorities, int location) {
 
+
         Queue<Priority> queue = new ArrayDeque<>();
 
         for (int i = 0; i < priorities.length; i++) {
-
+            
             queue.offer(new Priority(i, priorities[i]));
-
+            
         }
 
-        List<Integer> sortedPriority = new ArrayList<>();
-
-        for (int priority: priorities) {
-            sortedPriority.add(priority);
+        List<Integer> sortedPriorities = new ArrayList<>();
+        
+        for (int priority : priorities) {
+            sortedPriorities.add(priority);
         }
-
-        sortedPriority.sort((n1, n2) -> n2 - n1);
-
-        int count = 0;
+        
+        sortedPriorities.sort((p1, p2) -> p2 - p1);
+        
         int idx = 0;
+        int cnt = 0;
+        
         while (!queue.isEmpty()) {
-
+            
             Priority priority = queue.poll();
-
-            if (priority.priority == sortedPriority.get(idx)) {
-                count++;
-
-                if (priority.index == location) {
-                    return count;
+            
+            
+            if (sortedPriorities.get(idx) == priority.getPriority()) {
+                cnt++;
+                
+                if (priority.getIndex() == location) {
+                    return cnt;
                 }
-
+                
                 idx++;
             } else {
                 queue.offer(priority);
             }
-
-
+            
         }
-
-
-        return count;
+    
+    
+    
+        return cnt;
     }
 
 
+
     public class Priority {
+
         private final int index;
         private final int priority;
 
@@ -57,5 +59,14 @@ class Solution {
             this.index = index;
             this.priority = priority;
         }
+
+        public int getIndex() {
+            return index;
+        }
+
+        public int getPriority() {
+            return priority;
+        }
     }
+
 }
