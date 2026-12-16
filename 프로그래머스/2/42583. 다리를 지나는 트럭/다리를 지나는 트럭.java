@@ -3,40 +3,38 @@ import java.util.Queue;
 
 class Solution {
     public int solution(int bridge_length, int weight, int[] truck_weights) {
-        int answer = 0;
 
         Queue<Integer> queue = new ArrayDeque<>();
 
         for (int i = 0; i < bridge_length; i++) {
-
-            queue.offer(0);
+            queue.add(0);
         }
 
-        int index = 0;
         int time = 0;
+        int idx = 0;
+        int currWeight = 0;
 
-        int currentWeight = 0;
+        while (idx < truck_weights.length) {
 
-        while (index < truck_weights.length) {
-
-            currentWeight -= queue.poll();
+            currWeight -= queue.poll();
+            
 
             time++;
 
-            if (currentWeight + truck_weights[index] <= weight) {
+            if (currWeight + truck_weights[idx] <= weight) {
 
-                queue.offer(truck_weights[index]);
-                currentWeight += truck_weights[index];
+                currWeight += truck_weights[idx];
+                queue.offer(truck_weights[idx]);
 
-                index++;
+                idx++;
             } else {
 
                 queue.offer(0);
             }
 
 
-        }
 
+        }
 
 
         return time + bridge_length;
