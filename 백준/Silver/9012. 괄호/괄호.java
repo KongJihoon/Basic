@@ -1,67 +1,38 @@
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.util.ArrayList;
-import java.util.Stack;
-import java.util.StringTokenizer;
+import java.io.*;
+import java.util.*;
 
 public class Main {
-
-
-
     public static void main(String[] args) throws IOException {
-
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 
         int n = Integer.parseInt(br.readLine());
 
 
-
-        StringBuilder sb = new StringBuilder();
-
         while (n-- > 0) {
 
-            String isVps = br.readLine();
+            Stack<Character> stack = new Stack<>();
 
-            Stack<String> stack = new Stack<>();
+            String str = br.readLine();
 
-            boolean checkVps = true;
+            for (int i = 0; i < str.length(); i++) {
 
-            for (String s : isVps.split("")) {
+                char c = str.charAt(i);
 
-                if (s.equals("(")) {
-                    stack.push(s);
-                } else if (s.equals(")")) {
-                    if (stack.isEmpty()) {
-                        checkVps = false;
-                        break;
-                    }
+                if (!stack.isEmpty() && stack.peek() == '(' && c == ')') {
                     stack.pop();
+                    continue;
                 }
 
+                stack.push(c);
             }
 
-            if (stack.isEmpty() && checkVps) {
-                sb.append("YES").append("\n");
+            if (!stack.isEmpty()) {
+                System.out.println("NO");
             } else {
-                sb.append("NO").append("\n");
+                System.out.println("YES");
             }
-
 
         }
-
-        System.out.println(sb);
-
-
-
-
-
-
     }
 
 }
-
-
-
-
-
