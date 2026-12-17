@@ -12,27 +12,30 @@ public class Main {
 
             Stack<Character> stack = new Stack<>();
 
-            String str = br.readLine();
+            String value = br.readLine();
 
-            for (int i = 0; i < str.length(); i++) {
+            boolean valid = true;
 
-                char c = str.charAt(i);
+            for (int i = 0; i < value.length(); i++) {
 
-                if (!stack.isEmpty() && stack.peek() == '(' && c == ')') {
+                char c = value.charAt(i);
+
+                if (c == '(') {
+                    stack.push(c);
+                } else {
+                    if (stack.isEmpty()) {
+                        valid = false;
+                        break;
+                    }
+                    
                     stack.pop();
-                    continue;
                 }
-
-                stack.push(c);
             }
 
-            if (!stack.isEmpty()) {
-                System.out.println("NO");
-            } else {
-                System.out.println("YES");
-            }
 
+            System.out.println(stack.isEmpty() && valid ? "YES" : "NO");
         }
+
     }
 
 }
