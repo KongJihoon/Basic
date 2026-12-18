@@ -7,34 +7,39 @@ public class Main {
 
         int n = Integer.parseInt(br.readLine());
 
+        StringBuilder sb = new StringBuilder();
 
         while (n-- > 0) {
 
+            String str = br.readLine();
+
             Stack<Character> stack = new Stack<>();
 
-            String value = br.readLine();
+            for (int i = 0; i < str.length(); i++) {
 
-            boolean valid = true;
+                char c = str.charAt(i);
 
-            for (int i = 0; i < value.length(); i++) {
-
-                char c = value.charAt(i);
-
-                if (c == '(') {
-                    stack.push(c);
-                } else {
-                    if (stack.isEmpty()) {
-                        valid = false;
-                        break;
-                    }
-                    
+                if (!stack.isEmpty() && stack.peek() == '(' && c == ')') {
                     stack.pop();
+                    continue;
                 }
+
+                stack.push(c);
+
             }
 
 
-            System.out.println(stack.isEmpty() && valid ? "YES" : "NO");
+
+            if (stack.isEmpty()) {
+                sb.append("YES").append("\n");
+            } else {
+                sb.append("NO").append("\n");
+            }
         }
+
+
+        System.out.println(sb);
+
 
     }
 
