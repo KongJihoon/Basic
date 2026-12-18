@@ -2,58 +2,55 @@ import java.util.*;
 
 class Solution {
     public int solution(int[] priorities, int location) {
-
+        int answer = 0;
 
         Queue<Priority> queue = new ArrayDeque<>();
 
+        List<Integer> sortedPriority = new ArrayList<>();
+
         for (int i = 0; i < priorities.length; i++) {
-            
+
             queue.offer(new Priority(i, priorities[i]));
-            
+
+            sortedPriority.add(priorities[i]);
+
         }
 
-        List<Integer> sortedPriorities = new ArrayList<>();
-        
-        for (int priority : priorities) {
-            sortedPriorities.add(priority);
-        }
-        
-        sortedPriorities.sort((p1, p2) -> p2 - p1);
-        
+        sortedPriority.sort(Comparator.reverseOrder());
+
         int idx = 0;
         int cnt = 0;
-        
-        while (!queue.isEmpty()) {
-            
+
+        while (idx < priorities.length) {
+
             Priority priority = queue.poll();
-            
-            
-            if (sortedPriorities.get(idx) == priority.getPriority()) {
+
+            if (sortedPriority.get(idx) == priority.getPriority()) {
+                
                 cnt++;
                 
                 if (priority.getIndex() == location) {
                     return cnt;
                 }
-                
                 idx++;
+                
             } else {
                 queue.offer(priority);
             }
-            
+
+
+
         }
-    
-    
-    
+
+
         return cnt;
     }
-
 
 
     public class Priority {
 
         private final int index;
         private final int priority;
-
 
         public Priority(int index, int priority) {
             this.index = index;
@@ -68,5 +65,4 @@ class Solution {
             return priority;
         }
     }
-
 }
