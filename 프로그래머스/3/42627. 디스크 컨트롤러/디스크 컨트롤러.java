@@ -1,87 +1,92 @@
-import java.util.Arrays;
-import java.util.Comparator;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.PriorityQueue;
 
 class Solution {
     public int solution(int[][] jobs) {
         int answer = 0;
 
-        PriorityQueue<Disk> pq = new PriorityQueue<>();
-
-        Disk[] disks = new Disk[jobs.length];
+        List<Disk> disks = new ArrayList<>();
 
         for (int i = 0; i < jobs.length; i++) {
 
-            int requestTime = jobs[i][0];
+            int reqTime = jobs[i][0];
             int useTime = jobs[i][1];
 
-            disks[i] = new Disk(useTime, requestTime, i);
+            disks.add(new Disk(useTime, reqTime, i));
         }
 
-        Arrays.sort(disks, (d1, d2) -> {
 
-            if (d1.requestTime != d2. requestTime) {
-                return d1.requestTime - d2.requestTime;
+        disks.sort((d1, d2) -> {
+
+            if (d1.reqTime != d2.reqTime) {
+                return d1.reqTime - d2.reqTime;
             }
 
-            return d1.idx - d2.idx;
+            return d1.index - d2.index;
         });
 
-
-        int time = 0;
-        int sum = 0;
         int idx = 0;
+        int time = 0;
+
+        PriorityQueue<Disk> pq = new PriorityQueue<>();
 
         while (idx < jobs.length || !pq.isEmpty()) {
 
-            while (idx < jobs.length && disks[idx].requestTime <= time) {
-                pq.offer(disks[idx]);
+            while (idx < jobs.length && disks.get(idx).reqTime <= time) {
+
+                Disk disk = disks.get(idx);
+
+                pq.offer(disk);
+
                 idx++;
             }
 
             if (!pq.isEmpty()) {
-                Disk cur = pq.poll();
 
-                time += cur.useTime;
-                sum += time - cur.requestTime;
+                Disk disk = pq.poll();
+
+                time += disk.useTime;
+
+                answer += time - disk.reqTime;
 
             } else {
-                time = disks[idx].requestTime;
+                time = disks.get(idx).reqTime;
             }
 
 
         }
 
 
-        return sum / jobs.length;
+
+        return answer / jobs.length;
     }
 
 
-    public class Disk implements Comparable<Disk>{
+    public class Disk implements Comparable<Disk> {
 
         private final int useTime;
-        private final int requestTime;
-        private final int idx;
+        private final int reqTime;
+        private final int index;
 
-        public Disk(int useTime, int requestTime, int idx) {
+        public Disk(int useTime, int reqTime, int index) {
             this.useTime = useTime;
-            this.requestTime = requestTime;
-            this.idx = idx;
+            this.reqTime = reqTime;
+            this.index = index;
         }
 
         @Override
-        public int compareTo(Disk d) {
+        public int compareTo(Disk o) {
 
-            if (this.useTime != d.useTime) {
-                return this.useTime - d.useTime;
+            if (this.useTime != o.useTime) {
+                return this.useTime - o.useTime;
             }
 
-            if (this.requestTime != d.requestTime) {
-                return this.requestTime - d.requestTime;
+            if (this.reqTime != o.reqTime) {
+                return this.reqTime - o.reqTime;
             }
 
-
-            return this.idx - d.idx;
+            return this.index - o.index;
         }
     }
 
