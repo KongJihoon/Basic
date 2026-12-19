@@ -5,20 +5,23 @@ class Solution {
 
         for (int i = 0; i < prices.length; i++) {
 
-            boolean flag = true;
+            boolean flag = false;
+            
             
             for (int j = i + 1; j < prices.length; j++) {
                 
                 if (prices[i] > prices[j]) {
+                    flag = true;
                     answer[i] = j - i;
-                    flag = false;
                     break;
                 }
+                
             }
             
-            if (flag) {
-                answer[i] = prices.length - 1 -i;
+            if (!flag) {
+                answer[i] = prices.length - 1 - i;
             }
+            
         }
         
         return answer;
