@@ -3,6 +3,7 @@ import java.util.*;
 
 public class Main {
 
+    private static StringBuilder sb = new StringBuilder();
 
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
@@ -12,28 +13,32 @@ public class Main {
         int n = Integer.parseInt(st.nextToken());
         int m = Integer.parseInt(st.nextToken());
 
-        boolean[] visited = new boolean[n];
-
         int[] arr = new int[n];
         int[] out = new int[m];
 
-        for (int i = 0; i < n; i++) {
+        boolean[] visited = new boolean[n];
+
+        for (int i = 0; i < arr.length; i++) {
+
             arr[i] = i + 1;
         }
 
-        permutation(arr, 0, n, m, out, visited);
+        permutation(arr, out, visited, n, m, 0);
 
-
-
+        System.out.println(sb);
     }
 
-    public static void permutation(int[] arr, int depth, int n, int r, int[] out, boolean[] visited) {
+    private static void permutation(int[] arr, int[] out, boolean[] visited, int n, int r, int depth) {
 
         if (depth == r) {
+
             for (int i = 0; i < out.length; i++) {
-                System.out.print(out[i] + " ");
+
+                sb.append(out[i]).append(" ");
+
             }
-            System.out.println();
+            sb.append("\n");
+
             return;
         }
 
@@ -42,11 +47,17 @@ public class Main {
             if (!visited[i]) {
                 visited[i] = true;
                 out[depth] = arr[i];
-                permutation(arr, depth + 1, n, r, out, visited);
+
+                permutation(arr, out, visited, n, r, depth + 1);
+
                 visited[i] = false;
             }
+
         }
 
+
     }
+
+
 
 }
