@@ -3,6 +3,7 @@ import java.util.*;
 
 public class Main {
 
+    private static StringBuilder sb = new StringBuilder();
 
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
@@ -12,40 +13,49 @@ public class Main {
         int n = Integer.parseInt(st.nextToken());
         int m = Integer.parseInt(st.nextToken());
 
-        boolean[] visited = new boolean[n];
         int[] arr = new int[n];
 
-        for (int i = 0; i < n; i++) {
+        boolean[] visited = new boolean[n];
+
+        for (int i = 0; i < arr.length; i++) {
+
             arr[i] = i + 1;
         }
 
-        combination(arr, 0, n, m, visited);
+        permutation(arr, visited, n, m, 0);
+
+        System.out.println(sb);
 
     }
 
-    public static void combination(int[] arr, int depth, int n, int r,  boolean[] visited) {
+    private static void permutation(int[] arr, boolean[] visited, int n, int r, int depth) {
 
         if (r == 0) {
-
-            for (int i = 0; i < arr.length; i++) {
+            for (int i = 0; i < visited.length; i++) {
 
                 if (visited[i]) {
-                    System.out.print(arr[i] + " ");
+                    sb.append(arr[i]).append(" ");
                 }
             }
-            System.out.println();
+            sb.append("\n");
+
             return;
         }
 
-        if (depth == n || n - depth < r) {
+        if (depth >= n) {
             return;
         }
 
         visited[depth] = true;
-        combination(arr, depth + 1, n, r - 1, visited);
+
+        permutation(arr, visited, n, r - 1, depth + 1);
 
         visited[depth] = false;
-        combination(arr, depth + 1, n, r, visited);
+
+        permutation(arr, visited, n, r, depth + 1);
+
     }
+
+
 
 }
