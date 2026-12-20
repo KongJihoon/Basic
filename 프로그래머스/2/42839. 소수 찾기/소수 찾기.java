@@ -5,65 +5,67 @@ class Solution {
 
     Set<Integer> set = new HashSet<>();
 
-    boolean[] visited;
-
     public int solution(String numbers) {
         int answer = 0;
 
-        visited = new boolean[numbers.length()];
+        char[] arr = numbers.toCharArray();
 
-        dfs("", numbers);
+        boolean[] visited = new boolean[arr.length];
 
-        for (int num : set) {
-
-            if (isPrime(num)) {
+        dfs(arr, visited, "");
+        
+        for (int n : set) {
+            
+            if (isPrime(n)) {
                 answer++;
             }
-
+            
         }
 
 
         return answer;
     }
 
-    private void dfs(String current, String numbers) {
+    private void dfs(char[] arr, boolean[] visited, String curr) {
 
-        for (int i = 0; i < numbers.length(); i++) {
+        if (!curr.isEmpty()) {
+            set.add(Integer.parseInt(curr));
+        }
+
+
+        for (int i = 0; i < arr.length; i++) {
+
 
             if (visited[i]) {
                 continue;
             }
 
             visited[i] = true;
-            
-            String next = current + numbers.charAt(i);
 
-            set.add(Integer.parseInt(next));
-
-            dfs(next, numbers);
+            dfs(arr, visited, curr + arr[i]);
 
             visited[i] = false;
-
         }
 
 
     }
-
+    
     private boolean isPrime(int num) {
-
+        
         if (num < 2) {
             return false;
         }
 
         for (int i = 2; i <= Math.sqrt(num); i++) {
-
-            if (num % i == 0) {
+            
+            if (num % i ==0) {
                 return false;
             }
-
+            
         }
-
+        
         return true;
-
     }
+
+
 }
