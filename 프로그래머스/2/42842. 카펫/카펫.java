@@ -1,29 +1,28 @@
 class Solution {
     public int[] solution(int brown, int yellow) {
-        int[] answer = new int[2];
-
+        int[] answer = {};
+        
         int area = brown + yellow;
 
+        int max = 0;
+        int min = 0;
+        
         for (int i = 3; i <= Math.sqrt(area); i++) {
-
-
+            
             if (area % i == 0) {
-                int width = area / i;
-
-                if ((width - 2) * (i - 2) == yellow) {
-
-                    answer[0] = Math.max(i, width);
-                    answer[1] = Math.min(i, width);
-
-                    
-
+                
+                int w = area / i;
+                
+                if ((w - 2) * (i - 2) == yellow) {
+                    max = Math.max(w, i);
+                    min = Math.min(w, i);
                     break;
                 }
+                
             }
-
+            
         }
-
-
-        return answer;
+        
+        return new int[]{max, min};
     }
 }
