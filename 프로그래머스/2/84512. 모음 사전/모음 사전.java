@@ -1,44 +1,44 @@
-import java.util.ArrayList;
-import java.util.List;
-
 class Solution {
 
-    char[] words = {'A', 'E', 'I', 'O', 'U'};
+    private static final String[] arr = {"A", "E", "I", "O", "U"};
 
-    List<String> list = new ArrayList<>();
+    private int answer = 0;
+    private int count = 0;
 
     public int solution(String word) {
-        int answer = 0;
-        
-        dfs("");
 
-        for (int i = 0; i < list.size(); i++) {
+        String cur = "";
 
-            if (list.get(i).equals(word)) {
-                answer = i + 1;
-            }
-
-        }
+        dfs(cur, word);
 
         return answer;
     }
 
+    private void dfs(String cur, String word) {
+        
+        
+        if (!cur.isEmpty()) {
+            count++;
+        }
+        
+        if (cur.equals(word)) {
+            answer = count;
+        }
 
-    public void dfs(String curr) {
-
-        if (curr.length() == 5) {
+        if (cur.length() == 5) {
             return;
         }
 
-        for (char word : words) {
 
-            String next = curr + word;
+        for (int i = 0; i < arr.length; i++) {
 
-            list.add(next);
 
-            dfs(next);
+            dfs(cur + arr[i], word);
+
 
         }
 
     }
+
+
 }
