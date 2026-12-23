@@ -3,69 +3,78 @@ import java.util.Set;
 
 class Solution {
 
-    Set<Integer> set = new HashSet<>();
+    private static final Set<Integer> set = new HashSet<>();
 
-    public int solution(String numbers) {
+    public static int solution(String numbers) {
         int answer = 0;
 
-        char[] arr = numbers.toCharArray();
+        boolean[] visited = new boolean[numbers.length()];
 
-        boolean[] visited = new boolean[arr.length];
+        String cur = "";
 
-        dfs(arr, visited, "");
-        
-        for (int n : set) {
-            
-            if (isPrime(n)) {
+        dfs(cur, numbers, visited);
+
+        for (int num : set) {
+
+            if (isPrime(num)) {
                 answer++;
             }
-            
+
         }
 
 
         return answer;
     }
 
-    private void dfs(char[] arr, boolean[] visited, String curr) {
+    private static void dfs(String cur, String numbers, boolean[] visited) {
 
-        if (!curr.isEmpty()) {
-            set.add(Integer.parseInt(curr));
-        }
+        for (int i = 0; i < numbers.length(); i++) {
 
+            if (!visited[i]) {
 
-        for (int i = 0; i < arr.length; i++) {
+                String number = String.valueOf(numbers.charAt(i));
 
+                String next = cur + number;
 
-            if (visited[i]) {
-                continue;
+                set.add(Integer.parseInt(next));
+
+                visited[i] = true;
+
+                dfs(next, numbers, visited);
+
+                visited[i] = false;
+
             }
 
-            visited[i] = true;
-
-            dfs(arr, visited, curr + arr[i]);
-
-            visited[i] = false;
         }
 
 
     }
-    
-    private boolean isPrime(int num) {
-        
-        if (num < 2) {
+
+
+    private static boolean isPrime(int number) {
+
+        if (number < 2) {
             return false;
         }
 
-        for (int i = 2; i <= Math.sqrt(num); i++) {
-            
-            if (num % i ==0) {
+
+        for (int i = 2; i <= Math.sqrt(number); i++) {
+
+            if (number % i == 0) {
                 return false;
             }
-            
         }
-        
+
+
         return true;
     }
 
+    public static void main(String[] args) {
 
+        String numbers = "17";
+
+        System.out.println(solution(numbers));
+
+    }
 }
