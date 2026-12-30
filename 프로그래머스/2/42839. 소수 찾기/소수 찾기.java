@@ -3,16 +3,15 @@ import java.util.Set;
 
 class Solution {
 
-    private static final Set<Integer> set = new HashSet<>();
+    private Set<Integer> set = new HashSet<>();
 
-    public static int solution(String numbers) {
+    public int solution(String numbers) {
         int answer = 0;
+
 
         boolean[] visited = new boolean[numbers.length()];
 
-        String cur = "";
-
-        dfs(cur, numbers, visited);
+        dfs(numbers, "", visited);
 
         for (int num : set) {
 
@@ -22,59 +21,51 @@ class Solution {
 
         }
 
-
         return answer;
     }
 
-    private static void dfs(String cur, String numbers, boolean[] visited) {
 
-        for (int i = 0; i < numbers.length(); i++) {
+    private void dfs(String word, String curr, boolean[] visited) {
+
+        if (!curr.isEmpty()) {
+            set.add(Integer.parseInt(curr));
+        }
+
+        for (int i = 0; i < word.length(); i++) {
 
             if (!visited[i]) {
-
-                String number = String.valueOf(numbers.charAt(i));
-
-                String next = cur + number;
-
-                set.add(Integer.parseInt(next));
-
+                
                 visited[i] = true;
-
-                dfs(next, numbers, visited);
-
+                
+                char c = word.charAt(i);
+                
+                String next = curr + c;
+                
+                dfs(word, next, visited);
+                
                 visited[i] = false;
-
+                
             }
 
         }
-
-
     }
 
+    private boolean isPrime(int num) {
 
-    private static boolean isPrime(int number) {
-
-        if (number < 2) {
+        if (num < 2) {
             return false;
         }
 
+        for (int i = 2; i <= Math.sqrt(num); i++) {
 
-        for (int i = 2; i <= Math.sqrt(number); i++) {
-
-            if (number % i == 0) {
+            if (num % i == 0) {
                 return false;
             }
+
         }
 
 
         return true;
     }
 
-    public static void main(String[] args) {
-
-        String numbers = "17";
-
-        System.out.println(solution(numbers));
-
-    }
 }
