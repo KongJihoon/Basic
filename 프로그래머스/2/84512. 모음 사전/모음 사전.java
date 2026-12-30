@@ -1,44 +1,41 @@
 class Solution {
-
-    private static final String[] arr = {"A", "E", "I", "O", "U"};
-
-    private int answer = 0;
+    
+    private String[] words = {"A", "E", "I", "O", "U"};
+    
     private int count = 0;
-
+    private int answer = 0;
+    
     public int solution(String word) {
-
-        String cur = "";
-
-        dfs(cur, word);
-
+        
+        dfs(word, "");
+        
         return answer;
     }
-
-    private void dfs(String cur, String word) {
+    
+    
+    private void dfs(String word, String curr) {
         
-        
-        if (!cur.isEmpty()) {
+        if (!curr.isEmpty()) {
             count++;
         }
         
-        if (cur.equals(word)) {
+        if (curr.equals(word)) {
             answer = count;
+            return;
         }
-
-        if (cur.length() == 5) {
+        
+        if (curr.length() == words.length) {
             return;
         }
 
-
-        for (int i = 0; i < arr.length; i++) {
-
-
-            dfs(cur + arr[i], word);
-
-
+        for (int i = 0; i < words.length; i++) {
+            
+            
+            dfs(word, curr + words[i]);
+            
         }
-
+        
+        
     }
-
-
+    
 }
