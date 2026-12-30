@@ -3,18 +3,17 @@ import java.util.List;
 
 class Solution {
 
-    boolean[] visited;
+    List<List<Integer>> list = new ArrayList<>();
 
-    List<List<Integer>> graph;
 
     public int solution(int n, int[][] wires) {
-        int answer = Integer.MAX_VALUE;
+        int answer = n;
 
-        graph = new ArrayList<>();
 
         for (int i = 0; i <= n; i++) {
 
-            graph.add(new ArrayList<>());
+            list.add(new ArrayList<>());
+
         }
 
         for (int i = 0; i < wires.length; i++) {
@@ -22,47 +21,45 @@ class Solution {
             int wireA = wires[i][0];
             int wireB = wires[i][1];
 
-            graph.get(wireA).add(wireB);
-            graph.get(wireB).add(wireA);
+            list.get(wireA).add(wireB);
+            list.get(wireB).add(wireA);
 
         }
 
-        for (int[] wire : wires) {
 
+        for (int[] wire : wires) {
             int cutA = wire[0];
             int cutB = wire[1];
 
-            visited = new boolean[n + 1];
+            boolean[] visited = new boolean[n + 1];
 
-            int count = dfs(1, cutA, cutB);
+            int count = dfs(1, cutA, cutB, visited);
 
             int other = n - count;
 
             int diff = Math.abs(count - other);
 
-
-            answer = Math.min(answer, diff);
-
+            answer = Math.min(diff, answer);
         }
 
 
         return answer;
     }
 
-    private int dfs(int curr, int cutA, int cutB) {
+    private int dfs(int curr, int cutA, int cutB, boolean[] visited) {
 
         int count = 1;
 
         visited[curr] = true;
 
-        for (int next : graph.get(curr)) {
+        for (int next : list.get(curr)) {
 
-            if ((curr == cutA &&  next == cutB) || (curr == cutB && next == cutA)) {
+            if ((curr == cutA && cutB == next) || (curr == cutB && cutA == next)) {
                 continue;
             }
-            
+
             if (!visited[next]) {
-                count += dfs(next, cutA, cutB);
+                count += dfs(next, cutA, cutB, visited);
             }
 
         }
