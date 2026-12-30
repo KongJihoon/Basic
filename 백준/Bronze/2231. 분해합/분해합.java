@@ -1,41 +1,47 @@
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.util.Arrays;
-import java.util.StringTokenizer;
+import java.io.*;
+import java.util.*;
+import java.util.stream.IntStream;
 
 public class Main {
 
+    private static StringBuilder sb = new StringBuilder();
 
+    private static int max = 0;
 
     public static void main(String[] args) throws IOException {
-
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-
 
         int n = Integer.parseInt(br.readLine());
 
-        int result = 0;
+        int answer = 0;
 
-        for (int i = 0; i < n; i++) {
+        for (int i = 1; i < n; i++) {
+
+            int sum = i;
 
             int number = i;
-            int sum = 0;
 
-            while (number != 0) {
+            while (number > 0) {
+
                 sum += number % 10;
+                
                 number /= 10;
+
             }
 
-            if(sum + i == n) {
-                result = i;
+            if (sum == n) {
+                answer = i;
                 break;
             }
 
-
         }
 
-        System.out.println(result);
+        System.out.println(answer);
+
 
     }
+
+
+
+
 }
