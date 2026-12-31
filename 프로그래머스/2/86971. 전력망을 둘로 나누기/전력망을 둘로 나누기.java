@@ -5,7 +5,6 @@ class Solution {
 
     List<List<Integer>> list = new ArrayList<>();
 
-
     public int solution(int n, int[][] wires) {
         int answer = n;
 
@@ -13,21 +12,19 @@ class Solution {
         for (int i = 0; i <= n; i++) {
 
             list.add(new ArrayList<>());
-
         }
 
-        for (int i = 0; i < wires.length; i++) {
+        for (int[] wire : wires) {
 
-            int wireA = wires[i][0];
-            int wireB = wires[i][1];
+            int wireA = wire[0];
+            int wireB = wire[1];
 
             list.get(wireA).add(wireB);
             list.get(wireB).add(wireA);
-
         }
 
-
         for (int[] wire : wires) {
+
             int cutA = wire[0];
             int cutB = wire[1];
 
@@ -37,10 +34,12 @@ class Solution {
 
             int other = n - count;
 
-            int diff = Math.abs(count - other);
+            int num = Math.abs(count - other);
 
-            answer = Math.min(diff, answer);
+            answer = Math.min(answer, num);
+
         }
+
 
 
         return answer;
@@ -54,16 +53,18 @@ class Solution {
 
         for (int next : list.get(curr)) {
 
-            if ((curr == cutA && cutB == next) || (curr == cutB && cutA == next)) {
+            if ((curr == cutA && next == cutB) || (curr == cutB && next == cutA)) {
                 continue;
             }
 
+
             if (!visited[next]) {
+
                 count += dfs(next, cutA, cutB, visited);
+
             }
 
         }
-
 
         return count;
     }
