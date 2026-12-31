@@ -1,15 +1,11 @@
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.util.StringTokenizer;
+import java.io.*;
+import java.util.*;
 
 public class Main {
 
-    public static int min = 64;
-    public static boolean[][] chess;
+    private static int min = 64;
 
     public static void main(String[] args) throws IOException {
-
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 
         StringTokenizer st = new StringTokenizer(br.readLine());
@@ -17,62 +13,68 @@ public class Main {
         int n = Integer.parseInt(st.nextToken());
         int m = Integer.parseInt(st.nextToken());
 
-        chess = new boolean[n][m];
+        char[][] board = new char[n][m];
 
-        for (int i = 0; i < n; i++) {
+        for (int i = 0; i < board.length; i++) {
 
-            String s = br.readLine();
 
-            for (int j = 0; j < m; j++) {
+            board[i] = br.readLine().toCharArray();
 
-                if (s.charAt(j) == 'W') {
-                    chess[i][j] = true; //하얀색 true
-                } else {
-                    chess[i][j] = false; // 검은색 false
-                }
+        }
+
+        for (int i = 0; i <= n - 8; i++) {
+
+            for (int j = 0; j <= m - 8; j++) {
+
+                check(board, i, j);
 
             }
         }
 
-        int row = n - 7;
-        int col = m - 7;
 
-        for (int i = 0; i < row; i++) {
-            for (int j = 0; j < col; j++) {
-                find(i, j);
-            }
-        }
         System.out.println(min);
-
-
     }
 
-    public static void find(int x, int y) {
+    private static void check(char[][] board, int row, int col) {
 
-        int end_x = x + 8;
-        int end_y = y + 8;
+        int countW = 0;
+        int countB = 0;
 
-        int cnt = 0;
+        for (int i = 0; i < 8; i++) {
+            for (int j = 0; j < 8; j++) {
 
-        boolean check = chess[x][y];
+                char curr = board[row + i][col + j];
 
-        for (int i = x; i < end_x; i++) {
-            for (int j = y; j < end_y; j++) {
 
-                if(chess[i][j] != check) {
-                    cnt++;
+                if ((i + j) % 2 == 0) {
+
+                    if (curr != 'W') {
+                        countW++;
+                    }
+
+                    if (curr != 'B') {
+                        countB++;
+                    }
+
+                } else {
+
+                    if (curr != 'B') {
+                        countW++;
+                    }
+
+                    if (curr != 'W') {
+                        countB++;
+                    }
+
                 }
-                check = (!check);
             }
-            check = (!check);
-
         }
 
-        cnt = Math.min(cnt, 64 - cnt);
-
-        min = Math.min(cnt, min);
+        min = Math.min(min, Math.min(countB, countW));
 
 
     }
+
+
 
 }
