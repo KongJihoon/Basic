@@ -16,61 +16,57 @@ public class Main {
         char[][] board = new char[n][m];
 
         for (int i = 0; i < board.length; i++) {
-
-
             board[i] = br.readLine().toCharArray();
-
         }
 
         for (int i = 0; i <= n - 8; i++) {
-
             for (int j = 0; j <= m - 8; j++) {
-
                 check(board, i, j);
-
             }
         }
 
-
         System.out.println(min);
+
     }
 
     private static void check(char[][] board, int row, int col) {
 
-        int countW = 0;
-        int countB = 0;
+        int wCount = 0;
+        int bCount = 0;
 
         for (int i = 0; i < 8; i++) {
+
             for (int j = 0; j < 8; j++) {
 
                 char curr = board[row + i][col + j];
 
-
                 if ((i + j) % 2 == 0) {
 
                     if (curr != 'W') {
-                        countW++;
+                        wCount++;
                     }
 
                     if (curr != 'B') {
-                        countB++;
+                        bCount++;
                     }
 
                 } else {
 
                     if (curr != 'B') {
-                        countW++;
+                        wCount++;
                     }
 
                     if (curr != 'W') {
-                        countB++;
+                        bCount++;
                     }
 
                 }
+
+
             }
         }
 
-        min = Math.min(min, Math.min(countB, countW));
+        min = Math.min(min, Math.min(wCount, bCount));
 
 
     }
